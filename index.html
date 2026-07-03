@@ -1,0 +1,476 @@
+﻿<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AUTODRIVE</title>
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header__container">
+        <a href="#" class="logo" aria-label="AUTODRIVE">
+          <span class="logo__title">AUTO<span class="logo__title--yellow">DRIVE</span></span>
+          <span class="logo__subtitle">АВТОСАЛОН І СЕРВІСНИЙ ЦЕНТР</span>
+        </a>
+
+        <nav class="nav" aria-label="Головне меню">
+          <ul class="nav__list">
+            <li class="nav__item"><a href="#" class="nav__link">Головна</a></li>
+            <li class="nav__item">
+              <a href="#catalog" class="nav__link" data-catalog-trigger>Каталог авто</a>
+            </li>
+            <li class="nav__item"><a href="#services" class="nav__link">Послуги</a></li>
+            <li class="nav__item"><a href="#" class="nav__link">Тест-драйв</a></li>
+            <li class="nav__item"><a href="#promo" class="nav__link">Акції</a></li>
+            <li class="nav__item"><a href="#about" class="nav__link">Про нас</a></li>
+            <li class="nav__item"><a href="#contacts" class="nav__link">Контакти</a></li>
+          </ul>
+        </nav>
+
+        <button class="btn btn--primary" id="callbackBtn">Замовити дзвінок</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-slider">
+        <div class="slide active" style="background-image: url(&quot;assets/images/audi6.jpg&quot;)"></div>
+        <div class="slide" style="background-image: url(&quot;assets/images/audi5.jpg&quot;)"></div>
+        <div class="slide" style="background-image: url(&quot;assets/images/audi4.jpg&quot;)"></div>
+
+        <div class="container hero__container">
+          <div class="hero__content">
+            <h1 class="hero__title">
+              Твій ідеальний <br />
+              <span class="hero__title--yellow">автомобіль</span> <br />
+              чекає на тебе
+            </h1>
+            <p class="hero__subtitle">
+              Широкий вибір авто, вигідні умови та професійний сервіс на кожному етапі.
+            </p>
+            <div class="hero__actions">
+              <a href="#catalog" class="btn btn--primary" data-catalog-trigger>Переглянути каталог</a>
+              <a href="#" class="btn btn--outline">Запис на тест-драйв</a>
+            </div>
+          </div>
+        </div>
+
+        <button class="slider-btn slider-btn--prev" id="prevSlide" aria-label="Попередній слайд">&#10094;</button>
+        <button class="slider-btn slider-btn--next" id="nextSlide" aria-label="Наступний слайд">&#10095;</button>
+      </section>
+
+      <section class="catalog-section" id="catalog" aria-labelledby="catalogTitle">
+        <div class="catalog-panel">
+          <div class="catalog__top">
+            <div class="catalog__heading">
+              <h2 class="catalog__title" id="catalogTitle">Каталог авто</h2>
+              <span class="catalog__line"></span>
+            </div>
+
+            <button class="catalog__filter" type="button" aria-label="Фільтри каталогу">
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+
+            <button class="catalog__all" type="button" id="showAllCarsBtn" data-hide-label="Приховати всі авто">Показати 254 авто <span aria-hidden="true">→</span></button>
+          </div>
+<!-- 
+          <form class="catalog-api" id="unsplashKeyForm" autocomplete="off">
+            <label class="catalog-api__label" for="unsplashAccessKey">Unsplash Access Key</label>
+            <div class="catalog-api__row">
+              <input class="catalog-api__input" id="unsplashAccessKey" type="password" placeholder="Введіть ключ для фото" aria-label="Unsplash Access Key">
+              <button class="catalog-api__button" type="submit">Застосувати</button>
+            </div>
+            <p class="catalog-api__hint">Ключ використовується лише в заголовку Authorization і не зберігається в коді.</p>
+          </form> -->
+
+          <div class="catalog-status" id="catalogStatus" role="status" aria-live="polite"></div>
+
+          <div class="catalog-full-controls" id="catalogFullControls" hidden>
+            <!-- Додаємо атрибут hidden або клас, який приховає панель на старті -->
+<aside class="catalog-panel" id="catalogPanel" hidden>
+  <!-- Вміст фільтрів (Ціна, Марка, Тип палива тощо з image_f67fed.png) -->
+</aside>
+            <div class="catalog-search">
+              <label for="catalogSearch">Пошук авто</label>
+              <input id="catalogSearch" type="search" placeholder="Марка або модель">
+            </div>
+            <div class="catalog-filters">
+              <label>
+                Марка
+                <select id="catalogMakeFilter">
+                  <option value="all">Усі марки</option>
+                </select>
+              </label>
+              <label>
+                Рік від
+                <select id="catalogYearFilter">
+                  <option value="all">Усі роки</option>
+                </select>
+              </label>
+              <label>
+                Ціна від
+                <input id="catalogMinPrice" type="number" min="0" step="50000" placeholder="0">
+              </label>
+              <label>
+                Ціна до
+                <input id="catalogMaxPrice" type="number" min="0" step="50000" placeholder="4000000">
+              </label>
+              <label>
+                Сортування
+                <select id="catalogSort">
+                  <option value="default">За замовчуванням</option>
+                  <option value="priceAsc">Дешевші спочатку</option>
+                  <option value="priceDesc">Дорожчі спочатку</option>
+                  <option value="yearDesc">Новіші спочатку</option>
+                </select>
+              </label>
+              <button class="catalog-reset" id="catalogResetFilters" type="button">Очистити</button>
+            </div>
+          </div>
+
+          <div class="catalog-preview" id="catalogPreview">
+            <div class="catalog__grid catalog__grid--preview">
+              <article class="car-card catalog-slide is-active">
+                <div class="car-card__image">
+                  <img src="assets/images/audi6.jpg" alt="Audi A6 e-tron" />
+                </div>
+                <div class="car-card__body">
+                  <p class="car-card__eyebrow">Електроавто</p>
+                  <h3 class="car-card__name">Audi A6 e-tron</h3>
+                  <p class="car-card__price">від 2 940 000 грн</p>
+                  <ul class="car-card__meta">
+                    <li>e-tron</li>
+                    <li>автомат</li>
+                    <li>quattro</li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="car-card catalog-slide">
+                <div class="car-card__image">
+                  <img src="assets/images/audi5.jpg" alt="Audi A5" />
+                </div>
+                <div class="car-card__body">
+                  <p class="car-card__eyebrow">Нове авто</p>
+                  <h3 class="car-card__name">Audi A5</h3>
+                  <p class="car-card__price">від 2 180 000 грн</p>
+                  <ul class="car-card__meta">
+                    <li>2.0 л</li>
+                    <li>автомат</li>
+                    <li>quattro</li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="car-card catalog-slide">
+                <div class="car-card__image">
+                  <img src="assets/images/audi4.jpg" alt="Audi Q8" />
+                </div>
+                <div class="car-card__body">
+                  <p class="car-card__eyebrow">Преміум SUV</p>
+                  <h3 class="car-card__name">Audi Q8</h3>
+                  <p class="car-card__price">від 3 760 000 грн</p>
+                  <ul class="car-card__meta">
+                    <li>3.0 л</li>
+                    <li>автомат</li>
+                    <li>quattro</li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+
+            <div class="catalog-slider" aria-label="Перемикання авто">
+              <button class="catalog-slider__btn" type="button" data-catalog-prev aria-label="Попереднє авто">‹</button>
+              <div class="catalog-slider__dots" aria-hidden="true">
+                <span class="catalog-slider__dot is-active"></span>
+                <span class="catalog-slider__dot"></span>
+                <span class="catalog-slider__dot"></span>
+              </div>
+              <button class="catalog-slider__btn" type="button" data-catalog-next aria-label="Наступне авто">›</button>
+            </div>
+          </div>
+
+          <div class="catalog-sidebar-backdrop" id="catalogSidebarBackdrop" hidden aria-hidden="true"></div>
+
+          <div class="catalog-layout" id="catalogLayout" hidden>
+            <aside class="catalog-sidebar" id="catalogSidebar" aria-label="Фільтри каталогу">
+              <div class="catalog-sidebar__header">
+                <h3 class="catalog-sidebar__title">Фільтри</h3>
+                <button class="catalog-sidebar__close" type="button" id="catalogSidebarClose" aria-label="Закрити фільтри">×</button>
+              </div>
+
+              <div class="catalog-sidebar__section">
+                <h4 class="catalog-sidebar__label">Ціна</h4>
+                <div class="catalog-sidebar__range">
+                  <input type="range" id="sidebarPriceMin" min="450000" max="4000000" step="50000" value="450000">
+                  <input type="range" id="sidebarPriceMax" min="450000" max="4000000" step="50000" value="4000000">
+                </div>
+                <div class="catalog-sidebar__inputs">
+                  <input type="number" id="sidebarMinPrice" min="0" step="50000" placeholder="від">
+                  <span>—</span>
+                  <input type="number" id="sidebarMaxPrice" min="0" step="50000" placeholder="до">
+                </div>
+              </div>
+
+              <div class="catalog-sidebar__section">
+                <h4 class="catalog-sidebar__label">Марка</h4>
+                <input class="catalog-sidebar__search" type="search" id="sidebarBrandSearch" placeholder="Пошук марки">
+                <div class="catalog-sidebar__checkboxes" id="sidebarBrandList"></div>
+              </div>
+
+              <div class="catalog-sidebar__section">
+                <h4 class="catalog-sidebar__label">Тип палива</h4>
+                <div class="catalog-sidebar__checkboxes" id="sidebarFuelList">
+                  <label class="catalog-sidebar__check"><input type="checkbox" value="gasoline"> Бензин</label>
+                  <label class="catalog-sidebar__check"><input type="checkbox" value="diesel"> Дизель</label>
+                  <label class="catalog-sidebar__check"><input type="checkbox" value="hybrid"> Гібрид</label>
+                  <label class="catalog-sidebar__check"><input type="checkbox" value="electric"> Електро</label>
+                </div>
+              </div>
+
+              <div class="catalog-sidebar__section">
+                <h4 class="catalog-sidebar__label">Рік випуску</h4>
+                <div class="catalog-sidebar__range">
+                  <input type="range" id="sidebarYearMin" min="2020" max="2024" step="1" value="2020">
+                  <input type="range" id="sidebarYearMax" min="2020" max="2024" step="1" value="2024">
+                </div>
+                <div class="catalog-sidebar__inputs">
+                  <input type="number" id="sidebarMinYear" min="2020" max="2024" placeholder="від">
+                  <span>—</span>
+                  <input type="number" id="sidebarMaxYear" min="2020" max="2024" placeholder="до">
+                </div>
+              </div>
+
+              <div class="catalog-sidebar__section">
+                <h4 class="catalog-sidebar__label">Пробіг</h4>
+                <div class="catalog-sidebar__range">
+                  <input type="range" id="sidebarMileageMin" min="0" max="300000" step="5000" value="0">
+                  <input type="range" id="sidebarMileageMax" min="0" max="300000" step="5000" value="300000">
+                </div>
+                <div class="catalog-sidebar__inputs">
+                  <input type="number" id="sidebarMinMileage" min="0" step="5000" placeholder="від">
+                  <span>—</span>
+                  <input type="number" id="sidebarMaxMileage" min="0" step="5000" placeholder="до">
+                </div>
+              </div>
+
+              <button class="catalog-sidebar__reset" type="button" id="sidebarResetFilters">Очистити всі фільтри</button>
+            </aside>
+
+            <div class="catalog-main">
+              <div class="catalog__tabs" aria-label="Категорії авто">
+                <button class="catalog__tab catalog__tab--active" type="button" data-category="all">Всі авто</button>
+                <button class="catalog__tab" type="button" data-category="new">Нові</button>
+                <button class="catalog__tab" type="button" data-category="used">З пробігом</button>
+                <button class="catalog__tab" type="button" data-category="premium">Преміум</button>
+                <button class="catalog__tab" type="button" data-category="electric">Електроавтомобілі</button>
+              </div>
+
+              <div class="catalog__grid" id="catalogGrid"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="services" id="services">
+        <div class="container">
+          <h2 class="services__title">НАШІ ПОСЛУГИ</h2>
+          <div class="services__slider-wrapper">
+            <div class="services__grid" id="servicesGrid">
+              <div class="services__card">
+                <div class="services__icon">
+                  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                  </svg>
+                </div>
+                <div class="services__info">
+                  <h3 class="services__name">Технічне обслуговування</h3>
+                  <p class="services__text">Комплексна діагностика та обслуговування вашого авто.</p>
+                </div>
+              </div>
+
+              <div class="services__card">
+                <div class="services__icon">
+                  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                  </svg>
+                </div>
+                <div class="services__info">
+                  <h3 class="services__name">Ремонт будь-якої складності</h3>
+                  <p class="services__text">Професійний ремонт двигуна, підвіски, гальмівної системи та ін.</p>
+                </div>
+              </div>
+
+              <div class="services__card">
+                <div class="services__icon">
+                  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/><path d="M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/>
+                  </svg>
+                </div>
+                <div class="services__info">
+                  <h3 class="services__name">Діагностика автомобіля</h3>
+                  <p class="services__text">Сучасне обладнання для точної діагностики всіх систем авто.</p>
+                </div>
+              </div>
+
+              <div class="services__card">
+                <div class="services__icon">
+                  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                  </svg>
+                </div>
+                <div class="services__info">
+                  <h3 class="services__name">Допомога на дорозі 24/7</h3>
+                  <p class="services__text">Оперативна технічна допомога на дорозі у будь-який час доби.</p>
+                </div>
+              </div>
+
+              <div class="services__card">
+                <div class="services__icon">
+                  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5"/>
+                  </svg>
+                </div>
+                <div class="services__info">
+                  <h3 class="services__name">Гарантія на роботи та запчастини</h3>
+                  <p class="services__text">Надаємо гарантію на всі види робіт та встановлені запчастини.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="services__dots" id="servicesDots"></div>
+        </div>
+      </section>
+
+      <section class="promo-slider" id="promo">
+        <div class="promo-container">
+          <div class="promo-slider__wrapper" id="promoSliderWrapper">
+            <div class="promo-slide active">
+              <div class="promo-slide__image-box">
+                <img src="assets/images/audi6.jpg" alt="Літнє обслуговування" class="promo-slide__img">
+              </div>
+              <div class="promo-slide__content">
+                <span class="promo-slide__badge">Акція</span>
+                <h2 class="promo-slide__title">ЛІТНЄ ОБСЛУГОВУВАННЯ <span class="text-yellow">-20%</span></h2>
+                <p class="promo-slide__text">Підготуй свій автомобіль до нового сезону та отримай знижку на обслуговування.</p>
+                <a href="#" class="promo-slide__btn">Детальніше про акцію</a>
+                <div class="promo-slide__nav">
+                  <button class="promo-nav-btn promo-prev">&lt;</button>
+                  <button class="promo-nav-btn promo-next">&gt;</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="promo-slide">
+              <div class="promo-slide__image-box">
+                <img src="assets/images/audi6.jpg" alt="Комплексна діагностика" class="promo-slide__img">
+              </div>
+              <div class="promo-slide__content">
+                <span class="promo-slide__badge">Акція</span>
+                <h2 class="promo-slide__title">КОМПЛЕКСНА ДІАГНОСТИКА <span class="text-yellow">0 грн</span></h2>
+                <p class="promo-slide__text">При підготовці до сезону, повний чек-ап ходової частини у подарунок.</p>
+                <a href="#" class="promo-slide__btn">Детальніше про акцію</a>
+                <div class="promo-slide__nav">
+                  <button class="promo-nav-btn promo-prev">&lt;</button>
+                  <button class="promo-nav-btn promo-next">&gt;</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-contacts" id="about">
+        <div class="container about-contacts__panel">
+          <div class="why-us">
+            <h2 class="why-us__title">Чому обирають нас?</h2>
+            <div class="why-us__body">
+              <div class="why-us__image">
+                <img src="assets/images/audi5.jpg" alt="Салон AUTODRIVE">
+              </div>
+              <div class="why-us__list">
+                <article class="why-us__item">
+                  <span class="why-us__icon">◷</span>
+                  <div>
+                    <h3>Понад 10 років на ринку</h3>
+                    <p>Досвід та довіра тисяч клієнтів.</p>
+                  </div>
+                </article>
+                <article class="why-us__item">
+                  <span class="why-us__icon">▤</span>
+                  <div>
+                    <h3>Широкий вибір авто</h3>
+                    <p>Нові та вживані авто на будь-який смак.</p>
+                  </div>
+                </article>
+                <article class="why-us__item">
+                  <span class="why-us__icon">⚑</span>
+                  <div>
+                    <h3>Вигідні умови кредитування</h3>
+                    <p>Партнерські програми та прозорі умови.</p>
+                  </div>
+                </article>
+                <article class="why-us__item">
+                  <span class="why-us__icon">♙</span>
+                  <div>
+                    <h3>Професійний сервіс</h3>
+                    <p>Якісне обслуговування після покупки.</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <aside class="contact-widget" id="contacts">
+            <h2 class="contact-widget__title">Зв'яжіться з нами</h2>
+            <ul class="contact-widget__list">
+              <li><span>⌖</span>м. Київ, вул. Автомобільна, 7</li>
+              <li><span>☎</span>+38 (044) 777-45-67</li>
+              <li><span>✆</span>+38 (067) 123-45-67</li>
+              <li><span>◴</span>Пн-Сб: 9:00 - 19:00</li>
+            </ul>
+            <div class="contact-widget__map" aria-label="Карта розташування AUTODRIVE">
+              <span>⌖</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="logo" href="#" aria-label="AUTODRIVE">
+            <span class="logo__title">AUTO<span class="logo__title--yellow">DRIVE</span></span>
+            <span class="logo__subtitle">автосалон і сервіс центр</span>
+          </a>
+          <div class="socials" aria-label="Соціальні мережі"><a href="#">f</a><a href="#">◎</a><a href="#">▶</a></div>
+        </div>
+        <nav>
+          <h3>Навігація</h3>
+          <a href="#">Головна</a>
+          <a href="#catalog">Каталог авто</a>
+          <a href="#services">Послуги</a>
+          <a href="#promo">Акції</a>
+        </nav>
+        <nav>
+          <h3>Послуги</h3>
+          <a href="#services">Технічне обслуговування</a>
+          <a href="#">Тест-драйв</a>
+          <a href="#contacts">Контакти</a>
+        </nav>
+        <div>
+          <h3>Підписуйтесь на новини</h3>
+          <form class="footer-form"><input type="email" placeholder="Ваш email" aria-label="Ваш email"><button type="submit">→</button></form>
+        </div>
+      </div>
+      <p class="copyright">© 2026 AUTODRIVE. Всі права захищені.</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/services-slider.js"></script>
+  </body>
+</html>
